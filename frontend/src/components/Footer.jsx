@@ -66,7 +66,7 @@ const Footer = () => {
       {/* mg-k Watermark */}
       {!hideWatermark && (
         <a
-          href="#"
+          href="#!"
           style={{
             position: "absolute",
             bottom: "3px",

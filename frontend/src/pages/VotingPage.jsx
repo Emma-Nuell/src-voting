@@ -27,23 +27,23 @@ const VotingPage = () => {
   const castVoteMutation = useCastVote();
   const categories = useMemo(() => data?.data || [], [data]);
 
-  // Currently selected category — driven by URL param or manual navigation
-  const [selectedIndex, setSelectedIndex] = useState(() => {
-    // Lazy initializer doesn't help with async categories, but sets a safe default
-    return 0;
-  });
-
   // Derive index from URL slug whenever categories or searchParams change
   const resolvedIndex = useMemo(() => {
-    if (categories.length === 0) return selectedIndex;
+    if (categories.length === 0) return 0;
     const slugParam = searchParams.get("category");
     if (slugParam) {
       const idx = categories.findIndex((c) => c.slug === slugParam);
       if (idx !== -1) return idx;
     }
-    // Clamp to valid range in case categories shrunk
-    return Math.min(selectedIndex, categories.length - 1);
-  }, [categories, searchParams, selectedIndex]);
+    return 0;
+  }, [categories, searchParams]);
+
+  const handleCategorySelect = (index) => {
+    const cat = categories[index];
+    if (cat) {
+      setSearchParams({ category: cat.slug });
+    }
+  };
 
   // Toggle for live results — set to false to hide by default, easy to toggle
   const [showResults, setShowResults] = useState(false);
@@ -80,12 +80,11 @@ const VotingPage = () => {
   };
 
   const navigateCategory = (direction) => {
-    setSelectedIndex((prev) => {
-      const next = prev + direction;
-      if (next < 0) return categories.length - 1;
-      if (next >= categories.length) return 0;
-      return next;
-    });
+    if (categories.length === 0) return;
+    let next = resolvedIndex + direction;
+    if (next < 0) next = categories.length - 1;
+    if (next >= categories.length) next = 0;
+    handleCategorySelect(next);
   };
 
   const votedCount = Object.keys(votedCategories).length;
@@ -198,7 +197,7 @@ const VotingPage = () => {
               {categories.map((cat, i) => (
                 <button
                   key={cat._id}
-                  onClick={() => setSelectedIndex(i)}
+                  onClick={() => handleCategorySelect(i)}
                   style={{
                     width: "100%",
                     padding: "12px 20px",
@@ -302,7 +301,7 @@ const VotingPage = () => {
 
                     <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
                       {/* Toggle results */}
-                      <motion.button
+                      {/* <motion.button
                         whileTap={{ scale: 0.95 }}
                         onClick={() => setShowResults(!showResults)}
                         className="btn-outline btn-sm"
@@ -316,7 +315,7 @@ const VotingPage = () => {
                       >
                         {showResults ? <EyeOff size={14} /> : <Eye size={14} />}
                         {showResults ? "Hide Results" : "Show Results"}
-                      </motion.button>
+                      </motion.button> */}
 
                       {/* Prev / Next */}
                       <div style={{ display: "flex", gap: "4px" }}>
