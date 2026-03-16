@@ -16,16 +16,20 @@ import adminRoutes from "./routes/adminRoutes.js";
 
 dotenv.config();
 
-export const app = express();
-const server = http.createServer(app);
 
+export const app = express();
+
+app.set("trust proxy", 1);
+
+
+const server = http.createServer(app);
 const port = process.env.PORT || 4000;
 
 //middleware
+app.use(cors());
 app.use(helmet());
 app.use(apiLimiter);
 app.use(express.json());
-app.use(cors());
 app.use(cookieParser());
 app.use(logger);
 
