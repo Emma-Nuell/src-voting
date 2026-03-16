@@ -14,8 +14,8 @@ export const authLimiter = rateLimit({
 
 // General API rate limiter
 export const apiLimiter = rateLimit({
-  windowMs: 5 * 60 * 1000, // Suggestion: 5 mins (Users won't wait an hour if blocked)
-  max: 700, // Increased slightly for a smoother launch experience
+  windowMs: 2 * 60 * 1000, // Suggestion: 2 mins (Users won't wait an hour if blocked)
+  max: 1000, // Increased slightly for a smoother launch experience
   standardHeaders: true, // Returns rate limit info in headers
   legacyHeaders: false,
   message: {
