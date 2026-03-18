@@ -2,9 +2,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import LandingPage from "./pages/LandingPage";
-import VotingPage from "./pages/VotingPage";
+import VotingClosed from "./pages/VotingClosed";
 import AdminPage from "./pages/AdminPage";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -25,9 +25,10 @@ function App() {
       />
       <Navbar />
       <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/vote" element={<VotingPage />} />
+        <Route path="/" element={<VotingClosed />} />
+        <Route path="/vote" element={<VotingClosed />} />
         <Route path="/admin" element={<AdminPage />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </BrowserRouter>
